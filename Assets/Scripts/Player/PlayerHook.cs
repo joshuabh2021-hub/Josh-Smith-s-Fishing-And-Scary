@@ -32,6 +32,7 @@ public class PlayerHook : MonoBehaviour
 
     void HandleHookCameraBounds() // Checks if Camera is nearing camera bounds and moves the camera accordingly.
     {
+        
         //This function uses viewport coordinates. (1,1) = top right. (0,0) = bottum left
         if(fishingCamera.WorldToViewportPoint(transform.position).x > 0.7f && fishingCamera.transform.position.x < xBound) // check if the hook is past the specified right boundary of the camera and if the camera is not past its maximum xbound
         {
@@ -80,6 +81,7 @@ public class PlayerHook : MonoBehaviour
     }
     private void MoveWithMouse()
     {
+        
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Vector2 directionToMouse = (mousePosition - (Vector2) transform.position).normalized;
 
@@ -92,11 +94,24 @@ public class PlayerHook : MonoBehaviour
             directionToMouse = new Vector2(directionToMouse.x,0);
         }
         float distanceToMouse = Vector2.Distance(mousePosition,transform.position);
-        if(distanceToMouse > 1)
+        //if(distanceToMouse > 1)
+       // {
+            //transform.up = -directionToMouse;
+        //}
+        rb.linearVelocity = transform.up * movementSpeed;
+
+        if (!Input.GetMouseButton(0))
         {
-            transform.up = -directionToMouse;
+            return;
         }
-        rb.linearVelocity = directionToMouse * movementSpeed;
+        if(Vector2.Dot(transform.right, (mousePosition - (Vector2) transform.position).normalized) > 0)
+        {
+            transform.up = Vector2.MoveTowards(transform.up,transform.right, Time.deltaTime * 3);
+        }
+        else
+        {
+            transform.up = Vector2.MoveTowards(transform.up,-transform.right, Time.deltaTime * 3);
+        }
     }
 
     void OnTriggerEnter2D(Collider2D collision) // is called whenever the rigidbody colliders intercect other trigger colliders

@@ -4,9 +4,7 @@ using UnityEngine;
 public class Fish : MonoBehaviour
 {
     private Rigidbody2D rb;
-    float timeUntilNextMove = 0;
-    float moveTimer = 0;
-    Vector2 moveDirection = new Vector2();
+    Vector3 destination;
     [SerializeField] float movementSpeed;
     float randomMovementSpeed = 0;
     
@@ -14,27 +12,36 @@ public class Fish : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        destination = transform.position;
     }
 
     // Update is called once per frame
     void Update()
     {
-        rb.linearVelocity =  Vector2.Lerp(rb.linearVelocity, Vector2.up * GameManager.instance.divingSpeedThisLevel + moveDirection * movementSpeed * randomMovementSpeed,Time.deltaTime * 2);
-        moveTimer += Time.deltaTime;
-        if(moveTimer > timeUntilNextMove)
+        Vector3 moveDirection = (destination - transform.position).normalized;
+
+        rb.linearVelocity =  Vector2.Lerp(rb.linearVelocity, moveDirection * movementSpeed,Time.deltaTime * 2);
+        transform.right = Vector2.Lerp(transform.right, moveDirection,Time.deltaTime);
+        if(Vector2.Dot(transform.right, Vector2.right) > 0)
         {
-            moveTimer = 0;
-            timeUntilNextMove = Random.Range(0.5f,3f);
-            PickMovementDirection();
+            transform.localScale = new Vector3(1,1,1);
+        }
+        else
+        {
+            transform.localScale = new Vector3(1,1,-1);
+        }
+        if(Vector2.Distance(transform.position, destination) < 0.1f)
+        {
+            PickDestination();
         }
     }
 
-    void PickMovementDirection()
+    void PickDestination()
     {
-        int randomNumber = Random.Range(0,2);
-        transform.localScale = new Vector2(randomNumber == 0 ? 1 : -1,1);
-        randomMovementSpeed = Random.Range(0.25f, 2);
-        moveDirection = randomNumber == 0 ? Vector2.right : Vector2.left;
+        Vector2 previousUp = transform.up;
+        transform.Rotate(0,0,Random.Range(-270,270));
+        destination = transform.position + transform.up * Random.Range(5,15);
+        transform.up = previousUp;
     }
 
 
