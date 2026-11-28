@@ -19,8 +19,7 @@ public class Fish : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.linearVelocity = Vector2.up * GameManager.instance.divingSpeedThisLevel;
-        rb.linearVelocity += moveDirection * movementSpeed * randomMovementSpeed;
+        rb.linearVelocity =  Vector2.Lerp(rb.linearVelocity, Vector2.up * GameManager.instance.divingSpeedThisLevel + moveDirection * movementSpeed * randomMovementSpeed,Time.deltaTime * 2);
         moveTimer += Time.deltaTime;
         if(moveTimer > timeUntilNextMove)
         {
