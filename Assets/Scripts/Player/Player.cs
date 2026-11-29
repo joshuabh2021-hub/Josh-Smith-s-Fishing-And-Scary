@@ -14,4 +14,9 @@ public partial class Player : MonoBehaviour //partial class, allows code to be o
         HandleMovement();// calls the handle movement function. this is found in the "PlayerMovement" script as it is apart of our Player Script
         HandleInteractions(); //calls the handleInteractions function. this is found in the "playerInteractions.cs" script as it is apart of our player script
     }
+
+    void OnEnable()
+    {
+        transform.position = Vector2.zero;
+    }
 }

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class GameManager : MonoBehaviour
 {
@@ -10,6 +9,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Rigidbody2D fishingWorldSpace;
     [SerializeField] private GameObject preppingLevel;
     public static GameManager instance;
+
+    float tileSize = 100;
+    int fishPerTile = 100;
 
     public float divingSpeedThisLevel; // the speed in which the background and the fish move during fishing
 
@@ -22,6 +24,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ParalaxBackground[] backGrounds;
     [SerializeField] private float timeBetweenSpawns = 5;
     float spawnTimer = 0;
+
+    float yPositionUntilNextSpawn = 0;
 
     private enum GameStates
     {
@@ -36,16 +40,23 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         instance = this;
+        MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1)).x,0 + tileSize);
+        yPositionUntilNextSpawn += tileSize;
     }
 
     public void HandleFishing()
     {
-        spawnTimer += Time.deltaTime;
-        if(spawnTimer > timeBetweenSpawns)
+        if(fishingWorldSpace.position.y > yPositionUntilNextSpawn)
         {
-            spawnCluster();
-            spawnTimer  = 0;
+            MassSpawnFish(yPositionUntilNextSpawn,yPositionUntilNextSpawn + tileSize);
+            yPositionUntilNextSpawn += tileSize;
         }
+        // spawnTimer += Time.deltaTime;
+        // if(spawnTimer > timeBetweenSpawns)
+        // {
+        //     spawnCluster();
+        //     spawnTimer  = 0;
+        // }
     }
 
     void Update()
@@ -70,47 +81,64 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void spawnCluster()
-    {
-        float spawnChance = 1;
-        bool isSpawning = true;
-        GameObject mainFish = null;
-        while (isSpawning) // creates clusters of fish
-        {
-            if(mainFish == null)
-            {
-                mainFish = SpawnFish();
-            }
-            else
-            {
-                SpawnFish(mainFish);
-            }
+    // void spawnCluster() //will come back to this later
+    // {
+    //     float spawnChance = 1;
+    //     bool isSpawning = true;
+    //     GameObject mainFish = null;
+    //     while (isSpawning) // creates clusters of fish
+    //     {
+    //         if(mainFish == null)
+    //         {
+    //             mainFish = SpawnFish();
+    //         }
+    //         else
+    //         {
+    //             SpawnFish(mainFish);
+    //         }
             
-            spawnChance *= 1 - 0.99f; // spawn chance decreases as more fish are spawned
-            isSpawning = Random.Range(0f,1f) <= spawnChance; // if spawn chance is lower than random number, stop spawning fish for this cluster
+    //         spawnChance *= 1 - 0.99f; // spawn chance decreases as more fish are spawned
+    //         isSpawning = Random.Range(0f,1f) <= spawnChance; // if spawn chance is lower than random number, stop spawning fish for this cluster
+    //     }
+    // }
+
+    void MassSpawnFish(float minimumHeight, float maximumHeight)
+    {
+        Debug.Log("mass spawning");
+        for(int i = 0 ; i < fishPerTile; i++)
+        {
+            Debug.Log("mass spawning");
+            SpawnFish(minimumHeight,maximumHeight);
         }
     }
-
-    GameObject SpawnFish() // spawns a singular fish. type is based off of depth
+    void SpawnFish(float minimumHeight, float maximumHeight)
     {
-        Vector2 randomPosition =  Camera.main.ScreenToWorldPoint(new Vector2(Random.Range(0,Screen.width), 0));
-        GameObject randomlySelectedFish = fishesToSpawn[Random.Range(0,fishesToSpawn.Count())];
-        GameObject fishInstance = Instantiate(randomlySelectedFish);
-        fishInstance.transform.SetParent(fishingWorldSpace.transform);
-        fishInstance.transform.position = randomPosition;
+        Debug.Log("SPAWN");
+        Vector2 randomPosition =  new Vector2(Random.Range(-10,10), -Random.Range(minimumHeight,maximumHeight));
+         GameObject randomlySelectedFish = fishesToSpawn[Random.Range(0,fishesToSpawn.Count())];
+         GameObject fishInstance = Instantiate(randomlySelectedFish,parent:fishingWorldSpace.transform);
+         fishInstance.transform.localPosition = randomPosition;
+    }
+    // GameObject SpawnFish() // spawns a singular fish. type is based off of depth
+    // {
+    //     Vector2 randomPosition =  Camera.main.ScreenToWorldPoint(new Vector2(Random.Range(0,Screen.width), 0));
+    //     GameObject randomlySelectedFish = fishesToSpawn[Random.Range(0,fishesToSpawn.Count())];
+    //     GameObject fishInstance = Instantiate(randomlySelectedFish);
+    //     fishInstance.transform.SetParent(fishingWorldSpace.transform);
+    //     fishInstance.transform.position = randomPosition;
         
-        return fishInstance;
-    }
-    GameObject SpawnFish(GameObject mainFish) // spawns a singular fish. type is based off of depth
-    {
-        mainFish.transform.Rotate(0,0,Random.Range(0,360));
-        Vector2 randomPosition =  mainFish.transform.position + mainFish.transform.up * Random.Range(-10f,10f);
-        GameObject randomlySelectedFish = fishesToSpawn[Random.Range(0,fishesToSpawn.Count())];
-        GameObject fishInstance = Instantiate(randomlySelectedFish);
-        fishInstance.transform.position = randomPosition;
-        mainFish.transform.up = Vector2.up;
-        return fishInstance;
-    }
+    //     return fishInstance;
+    // }
+    // GameObject SpawnFish(GameObject mainFish) // spawns a singular fish. type is based off of depth
+    // {
+    //     mainFish.transform.Rotate(0,0,Random.Range(0,360));
+    //     Vector2 randomPosition =  mainFish.transform.position + mainFish.transform.up * Random.Range(-10f,10f);
+    //     GameObject randomlySelectedFish = fishesToSpawn[Random.Range(0,fishesToSpawn.Count())];
+    //     GameObject fishInstance = Instantiate(randomlySelectedFish);
+    //     fishInstance.transform.position = randomPosition;
+    //     mainFish.transform.up = Vector2.up;
+    //     return fishInstance;
+    // }
 
     public void BaseToFishing()
     {
@@ -119,6 +147,14 @@ public class GameManager : MonoBehaviour
         depth = 0;
         divingSpeedThisLevel = 1; // sets the diving speed level for this level
         state = GameStates.fishing;
+    }
+
+    public void FishToBase()
+    {
+        fishingLevel.SetActive(false); // sets the fishing level game object as active
+        homeBaseLevel.SetActive(true); // sets the homeBaseLevel game object as in-active. this means that the components of that object and their children are disabled
+        state = GameStates.lobby;
+        fishingWorldSpace.position = Vector2.zero;
     }
 
     public void AddFishToBucket(Fish fishToAdd)

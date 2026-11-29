@@ -9,12 +9,16 @@ public class PlayerHook : MonoBehaviour
 
     private Camera fishingCamera;
 
+    private float timeLeft;
+
+    [SerializeField] float maxFishingTime = 5;
+
     float xBound = 10;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
         fishingCamera = Camera.main;
+         rb = GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
@@ -22,6 +26,7 @@ public class PlayerHook : MonoBehaviour
     {
         //moveThroughRotation();
         MoveWithMouse();
+        HandleFishingTimer();
         
     }
     
@@ -36,6 +41,7 @@ public class PlayerHook : MonoBehaviour
         //This function uses viewport coordinates. (1,1) = top right. (0,0) = bottum left
         if(fishingCamera.WorldToViewportPoint(transform.position).x > 0.7f && fishingCamera.transform.position.x < xBound) // check if the hook is past the specified right boundary of the camera and if the camera is not past its maximum xbound
         {
+            Debug.Log("Moving Right");
             PullCameraToHook(0.7f,isVertical:false); // calls the pullCamera to hook function using the specified bound and specifies that it is not involving vertical bounds
         }
         if(fishingCamera.WorldToViewportPoint(transform.position).x < 0.3f && fishingCamera.transform.position.x > -xBound)// checks if the hook is past the specified left boundary of the camera and if the camera is not past its negative x bound
@@ -55,7 +61,7 @@ public class PlayerHook : MonoBehaviour
 
     void PullCameraToHook(float boundaryCoordinates, bool isVertical) //used to move the camera based on the hooks relative position
     {
-
+        
         if (isVertical) // checks if we are moving the camera vertically
         {
             float amountToMove = transform.position.y; // sets the amount to move to the y value of the hooks position. this is used for calculations later
@@ -83,34 +89,34 @@ public class PlayerHook : MonoBehaviour
     {
         
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector2 directionToMouse = (mousePosition - (Vector2) transform.position).normalized;
 
-        if(fishingCamera.WorldToViewportPoint(transform.position).x > 0.99f && directionToMouse.x > 0 || fishingCamera.WorldToViewportPoint(transform.position).x < 0.01f && directionToMouse.x < 0)
+        rb.linearVelocity = transform.up * movementSpeed;
+        if(fishingCamera.WorldToViewportPoint(transform.position).x > 0.99f && rb.linearVelocity .x > 0 || fishingCamera.WorldToViewportPoint(transform.position).x < 0.01f && rb.linearVelocity .x < 0)
         {
-            directionToMouse = new Vector2(0,directionToMouse.y);
+            rb.linearVelocity  = new Vector2(0,rb.linearVelocity .y);
         }
-        if(fishingCamera.WorldToViewportPoint(transform.position).y > 0.99f && directionToMouse.y > 0 || fishingCamera.WorldToViewportPoint(transform.position).y < 0.01f && directionToMouse.y < 0)
+        if(fishingCamera.WorldToViewportPoint(transform.position).y > 0.99f && rb.linearVelocity .y > 0 || fishingCamera.WorldToViewportPoint(transform.position).y < 0.01f && rb.linearVelocity .y < 0)
         {
-            directionToMouse = new Vector2(directionToMouse.x,0);
+            rb.linearVelocity  = new Vector2(rb.linearVelocity .x,0);
         }
         float distanceToMouse = Vector2.Distance(mousePosition,transform.position);
         //if(distanceToMouse > 1)
        // {
             //transform.up = -directionToMouse;
         //}
-        rb.linearVelocity = transform.up * movementSpeed;
+        
 
         if (!Input.GetMouseButton(0))
         {
             return;
         }
-        if(Vector2.Dot(transform.right, (mousePosition - (Vector2) transform.position).normalized) > 0)
+        if(Vector2.Dot(transform.right, (mousePosition - (Vector2) transform.position).normalized) > -0.01)
         {
-            transform.up = Vector2.MoveTowards(transform.up,transform.right, Time.deltaTime * 3);
+            transform.up = Vector2.MoveTowards(transform.up,transform.right, Time.deltaTime * rotataionSpeed);
         }
         else
         {
-            transform.up = Vector2.MoveTowards(transform.up,-transform.right, Time.deltaTime * 3);
+            transform.up = Vector2.MoveTowards(transform.up,-transform.right, Time.deltaTime * rotataionSpeed);
         }
     }
 
@@ -123,6 +129,28 @@ public class PlayerHook : MonoBehaviour
             collisionGameObject.SetActive(false);
         }
 
+    }
+
+    void OnEnable()
+    {
+        
+        timeLeft = maxFishingTime;
+        transform.position = Vector2.zero;
+       
+    }
+
+    void OnDisable()
+    {
+        fishingCamera.transform.position = new Vector3(0,0,-10);
+    }
+
+    void HandleFishingTimer()
+    {
+        timeLeft -= Time.deltaTime;
+        if(timeLeft < 0)
+        {
+            GameManager.instance.FishToBase();
+        }
     }
 }
 //end of code
