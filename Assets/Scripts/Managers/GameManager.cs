@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -18,7 +19,7 @@ public class GameManager : MonoBehaviour
     private List<Fish> caughtFish = new List<Fish>();
 
 
-    private float depth = 0; 
+    private int depth = 0; 
     [SerializeField] private GameObject[] fishesToSpawn;
 
     [SerializeField] private ParalaxBackground[] backGrounds;
@@ -26,6 +27,8 @@ public class GameManager : MonoBehaviour
     float spawnTimer = 0;
 
     float yPositionUntilNextSpawn = 0;
+
+    [SerializeField] private TextMeshProUGUI depthText;
 
     private enum GameStates
     {
@@ -40,12 +43,14 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         instance = this;
-        MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1)).x,0 + tileSize);
+        MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1.25f)).y,0 + tileSize);
         yPositionUntilNextSpawn += tileSize;
     }
 
     public void HandleFishing()
     {
+        depth = Mathf.FloorToInt(fishingWorldSpace.position.y);
+        depthText.text = "meters " + depth.ToString();
         if(fishingWorldSpace.position.y > yPositionUntilNextSpawn)
         {
             MassSpawnFish(yPositionUntilNextSpawn,yPositionUntilNextSpawn + tileSize);

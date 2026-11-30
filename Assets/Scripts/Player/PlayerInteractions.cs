@@ -2,6 +2,8 @@ using UnityEngine;
 
 public partial class Player
 {
+
+    [SerializeField] float interactionRadius = 1;
     void HandleInteractions()
     {
         if (Input.GetKeyDown(KeyCode.E) ) //if the e key has been pressed in this frame
@@ -16,7 +18,7 @@ public partial class Player
     
     IInteractable CheckForInteractables() // checks to see if there are any interactables near the player. if so, returns the closest, otherwise returns null
     {
-        Collider2D interactable = Physics2D.OverlapCircle(transform.position, 5);  // checks for collision objects (trigger is counter) in a 5 unit circle centered around the player
+        Collider2D interactable = Physics2D.OverlapCircle(transform.position, interactionRadius);  // checks for collision objects (trigger is counter) in a 5 unit circle centered around the player
         if (interactable != null) // if our interactable collider exists
         {
             return interactable.GetComponent<IInteractable>(); // returns the IInteractable component
