@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1973369552560062086
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 469768931564419268, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Size.x
+      value: 1.5333333
+      objectReference: {fileID: 0}
+    - target: {fileID: 469768931564419268, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Size.y
+      value: 1.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 469768931564419268, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 5763607275047548114, guid: f2e1030224c2a194ba20146484296b66, type: 3}
+    - target: {fileID: 469768931564419268, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -16.42503
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.47691
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3376730212759747421, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Name
+      value: Fetus Angler Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3376730212759747421, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1286586563560445745}
+  m_SourcePrefab: {fileID: 100100000, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+--- !u!1 &3872637303301490139 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3376730212759747421, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+  m_PrefabInstance: {fileID: 1973369552560062086}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1286586563560445745
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3872637303301490139}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.4103562, y: 0.3634007}
+  m_SpriteTilingProperty:
+    border: {x: 0.049999997, y: 0.049999997, z: 0.049999997, w: 0.049999997}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.16, y: 0.16}
+    newSize: {x: 0.16, y: 0.16}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.6785621, y: 0.5928141}
+  m_EdgeRadius: 0

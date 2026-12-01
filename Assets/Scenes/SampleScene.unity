@@ -291,8 +291,10 @@ MonoBehaviour:
   preppingLevel: {fileID: 0}
   divingSpeedThisLevel: 0
   fishesToSpawn:
-  - {fileID: 3376730212759747421, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
   - {fileID: 7578346624138734527, guid: d2e09f90a810ba0409ac7864cfa13741, type: 3}
+  - {fileID: 2380926210999678241, guid: c08e755cbf7174443983c3028118f503, type: 3}
+  - {fileID: 3872637303301490139, guid: d05e374b19166f64382dc566c88787d9, type: 3}
+  - {fileID: 1421609973927130080, guid: f45bc6b664329c44e9d44aa94c444bff, type: 3}
   backGrounds:
   - {fileID: 1340720438}
   - {fileID: 1748732623}
@@ -3152,7 +3154,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1340720437
 Transform:
   m_ObjectHideFlags: 0
@@ -3996,7 +3998,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1748732622
 Transform:
   m_ObjectHideFlags: 0

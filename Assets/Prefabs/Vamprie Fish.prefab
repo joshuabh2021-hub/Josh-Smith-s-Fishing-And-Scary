@@ -24,6 +24,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 4000
       objectReference: {fileID: 0}
+    - target: {fileID: 469768931564419268, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1412856960119432548, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.5
@@ -94,7 +98,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3376730212759747421, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
       propertyPath: m_Name
-      value: Fish Variant
+      value: Vamprie Fish
       objectReference: {fileID: 0}
     - target: {fileID: 8892902909348275761, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
       propertyPath: m_LocalPosition.y
