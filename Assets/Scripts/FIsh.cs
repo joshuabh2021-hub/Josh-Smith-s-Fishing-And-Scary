@@ -1,4 +1,6 @@
 
+using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class Fish : MonoBehaviour
@@ -16,6 +18,10 @@ public class Fish : MonoBehaviour
     private float damageTimer = 0;
 
     private SpriteRenderer spriteRendererChild;
+
+    private bool caught = false;
+
+    float easingSpeed = 1;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,6 +35,11 @@ public class Fish : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (caught)
+        {
+            
+            return;
+        }
         if (!isVisible)
         {
             return;
@@ -65,9 +76,9 @@ public class Fish : MonoBehaviour
     void PickDestination()
     {
         Vector2 previousUp = transform.up;
-        transform.Rotate(0,0,Random.Range(-45,45));
+        transform.Rotate(0,0,UnityEngine.Random.Range(-45,45));
         destination = new GameObject();
-        destination.transform.position = transform.position + transform.up * Random.Range(0,5);
+        destination.transform.position = transform.position + transform.up * UnityEngine.Random.Range(0,5);
         destination.transform.parent = transform.parent;
         transform.up = previousUp;
     }
@@ -98,7 +109,10 @@ public class Fish : MonoBehaviour
             spriteRendererChild.color = Color.red;
             if(health <= 0)
             {
-                CatchFish();
+                caught = true;
+                rb.simulated = false;
+                transform.parent = transform.parent.parent;
+                StartCoroutine(MoveToBucket());
             }
         }
     }
@@ -114,6 +128,41 @@ public class Fish : MonoBehaviour
         spriteRendererChild.color = Color.Lerp(spriteRendererChild.color, Color.white, Time.deltaTime * 3);
     }
 
+    void OnDestroy()
+    {
+        Destroy(destination);
+    }
+
+    float EaseInCircle(float x)
+    {
+        return 1 - math.sqrt(1 - math.pow(x, 2));
+    }
+
+
+    IEnumerator MoveToBucket()
+    {
+        float progress = 0;
+        float easingfloat = 0;
+        Vector3 targetLocation = Camera.main.ScreenToWorldPoint(GameManager.instance.bucketImage.transform.position);
+        Vector3 currentPosition = transform.position;
+        Vector3 baseScale = transform.localScale;
+        float timeScale = 3;
+        float rotationSpeed = 5;
+        while(Vector2.Distance(transform.position, targetLocation) > 0.1f && progress < 1)
+        {
+            targetLocation = Camera.main.ScreenToWorldPoint(GameManager.instance.bucketImage.transform.position);
+            
+            transform.position = currentPosition + (targetLocation - currentPosition) * easingfloat * timeScale ;
+            transform.localScale = baseScale - (baseScale * easingfloat * timeScale);
+            transform.Rotate(0,0,rotationSpeed * easingfloat);
+            progress += Time.deltaTime;
+            easingfloat = EaseInCircle(progress);
+            yield return null;
+        }
+
+        CatchFish();
+
+    }
     //TODO 
     //ADD DIFFERENT FISH BEHAVIOURS (SOME ARE FAST AND SPERATIC)
 }

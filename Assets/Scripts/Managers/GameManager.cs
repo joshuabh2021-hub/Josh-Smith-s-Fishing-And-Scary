@@ -1,7 +1,10 @@
 using System.Collections.Generic;
+using System.Collections;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using Unity.Mathematics;
 
 public class GameManager : MonoBehaviour
 {
@@ -29,6 +32,10 @@ public class GameManager : MonoBehaviour
     float yPositionUntilNextSpawn = 0;
 
     [SerializeField] private TextMeshProUGUI depthText;
+
+
+    public Image bucketImage;
+    [SerializeField] private TextMeshProUGUI bucketText;
 
     private enum GameStates
     {
@@ -119,8 +126,8 @@ public class GameManager : MonoBehaviour
     void SpawnFish(float minimumHeight, float maximumHeight)
     {
         Debug.Log("SPAWN");
-        Vector2 randomPosition =  new Vector2(Random.Range(-10,10), -Random.Range(minimumHeight,maximumHeight));
-         GameObject randomlySelectedFish = fishesToSpawn[Random.Range(0,fishesToSpawn.Count())];
+        Vector2 randomPosition =  new Vector2(UnityEngine.Random.Range(-10,10), -UnityEngine.Random.Range(minimumHeight,maximumHeight));
+         GameObject randomlySelectedFish = fishesToSpawn[UnityEngine.Random.Range(0,fishesToSpawn.Count())];
          GameObject fishInstance = Instantiate(randomlySelectedFish,parent:fishingWorldSpace.transform);
          fishInstance.transform.localPosition = randomPosition;
     }
@@ -164,13 +171,30 @@ public class GameManager : MonoBehaviour
 
     public void AddFishToBucket(Fish fishToAdd)
     {
+        StartCoroutine(ShakeBucket());
         caughtFish.Add(fishToAdd); // adds the fish game object to the list of caught fish. 
+        UpdateBucketText();
+    }
+
+    void UpdateBucketText()
+    {
+        bucketText.text = caughtFish.Count.ToString() + "/10";
     }
 
     public void MoveGameWorldWithArrow(float amountToMove)
     {
         fishingWorldSpace.transform.position -= new Vector3(0,amountToMove);
 
+    }
+
+    IEnumerator ShakeBucket()
+    {
+        bucketImage.transform.rotation = Quaternion.Euler(0,0,60 * (UnityEngine.Random.Range(-1,2) == 1 ? 1 : -1));
+        while((bucketImage.transform.eulerAngles.z < -1 ||  bucketImage.transform.eulerAngles.z > 1) )
+        {
+            bucketImage.transform.up = Vector3.Lerp(bucketImage.transform.up,Vector3.up, Time.deltaTime * 3);
+            yield return null;
+        }
     }
 
 
