@@ -110,23 +110,22 @@ public class PlayerHook : MonoBehaviour
         {
             return;
         }
-        if(Vector2.Dot(transform.right, (mousePosition - (Vector2) transform.position).normalized) > -0.01)
+        if(Vector2.Dot(transform.right, (mousePosition - (Vector2) transform.position).normalized) > 0.1f)
         {
             transform.up = Vector2.MoveTowards(transform.up,transform.right, Time.deltaTime * rotataionSpeed);
         }
-        else
+        if(Vector2.Dot(transform.right, (mousePosition - (Vector2) transform.position).normalized) < -0.1f)
         {
             transform.up = Vector2.MoveTowards(transform.up,-transform.right, Time.deltaTime * rotataionSpeed);
         }
     }
 
-    void OnTriggerEnter2D(Collider2D collision) // is called whenever the rigidbody colliders intercect other trigger colliders
+    void OnTriggerStay2D(Collider2D collision) // is called whenever the rigidbody colliders intercect other trigger colliders
     {
         GameObject collisionGameObject = collision.gameObject; // gets the game object of the collided trigger
         if (collisionGameObject.CompareTag("Fish")) // checks if the collided object has the "fish" tag
         {
-            GameManager.instance.AddFishToBucket(collisionGameObject.GetComponent<Fish>());
-            collisionGameObject.SetActive(false);
+            collision.gameObject.GetComponent<Fish>().TakeDamage(1);
         }
 
     }
@@ -151,6 +150,11 @@ public class PlayerHook : MonoBehaviour
         {
             GameManager.instance.FishToBase();
         }
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        transform.Rotate(0,0,180);
     }
 }
 //end of code
