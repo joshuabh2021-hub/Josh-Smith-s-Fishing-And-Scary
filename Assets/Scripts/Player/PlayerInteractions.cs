@@ -3,8 +3,8 @@ using UnityEngine;
 public partial class Player
 {
 
-    [SerializeField] float interactionRadius = 1;
-    void HandleInteractions()
+    [SerializeField] float interactionRadius = 1; // the interaction radius
+    void HandleInteractions() // handles player interactions
     {
         if (Input.GetKeyDown(KeyCode.E) ) //if the e key has been pressed in this frame
         {

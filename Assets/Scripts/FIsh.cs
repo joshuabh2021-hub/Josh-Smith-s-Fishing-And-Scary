@@ -38,7 +38,7 @@ public class Fish : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void Update() // updates every frame
     {
         if (caught)
         {
@@ -55,7 +55,7 @@ public class Fish : MonoBehaviour
         HandleColor();
         damageTimer += Time.deltaTime;
     }
-    void HandleMovement(Vector3 moveDirection)
+    void HandleMovement(Vector3 moveDirection) // Handles fish movement
     {
         rb.linearVelocity =  Vector2.Lerp(rb.linearVelocity, moveDirection * movementSpeed,Time.deltaTime * 5);
         if(Vector2.Distance(transform.position, destination.transform.position) < 0.1f)
@@ -65,7 +65,7 @@ public class Fish : MonoBehaviour
         }
     }
 
-    void HandleOrientation(Vector3 moveDirection)
+    void HandleOrientation(Vector3 moveDirection) //Handles the fish's orientation
     {
         transform.right = Vector2.Lerp(transform.right, moveDirection,Time.deltaTime * 5);
         if(Vector2.Dot(transform.right, Vector2.right) > 0)
@@ -78,7 +78,7 @@ public class Fish : MonoBehaviour
         }
     }
 
-    void PickDestination()
+    void PickDestination()//picks a new destination for the fish to move to
     {
         Vector2 previousUp = transform.up;
         transform.Rotate(0,0,UnityEngine.Random.Range(-45,45));
@@ -88,24 +88,24 @@ public class Fish : MonoBehaviour
         transform.up = previousUp;
     }
 
-    void OnDisable()
+    void OnDisable()//when the fish is disabled
     {
         Destroy(gameObject);
     }
 
-    void OnBecameInvisible()
+    void OnBecameInvisible()//when the fish is not visible
     {
         isVisible = false;
         rb.bodyType = RigidbodyType2D.Kinematic;
     }
 
-    void OnBecameVisible()
+    void OnBecameVisible() // when the fish is visible
     {
         isVisible = true;
         rb.bodyType = RigidbodyType2D.Dynamic;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage) // fish takes damage
     {
         if(damageTimer > damageCooldown)
         {
@@ -122,29 +122,29 @@ public class Fish : MonoBehaviour
         }
     }
 
-    void CatchFish()
+    void CatchFish() // adds fish to bucket 
     {
         GameManager.instance.AddFishToBucket(this);
         gameObject.SetActive(false);
     }
 
-    void HandleColor()
+    void HandleColor() // handles fish's color
     {
         spriteRendererChild.color = Color.Lerp(spriteRendererChild.color, Color.white, Time.deltaTime * 3);
     }
 
-    void OnDestroy()
+    void OnDestroy() // when the fish is destoryed
     {
         Destroy(destination);
     }
 
-    float EaseInCircle(float x)
+    float EaseInCircle(float x) // easing function (mathy stuff i dont get either)
     {
         return 1 - math.sqrt(1 - math.pow(x, 2));
     }
 
 
-    IEnumerator MoveToBucket()
+    IEnumerator MoveToBucket() // fish moving to bucket animation
     {
         float progress = 0;
         float easingfloat = 0;

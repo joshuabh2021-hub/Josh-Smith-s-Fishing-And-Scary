@@ -37,7 +37,7 @@ public class GameManager : MonoBehaviour
     public Image bucketImage;
     [SerializeField] private TextMeshProUGUI bucketText;
 
-    private enum GameStates
+    private enum GameStates // the states in which the game can be in
     {
         mainMenu,
         lobby,
@@ -45,16 +45,16 @@ public class GameManager : MonoBehaviour
         prepping
     }
 
-    private GameStates state = GameStates.lobby;
+    private GameStates state = GameStates.lobby; // current game state
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Start() // on game start
     {
         instance = this;
         MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1.25f)).y,0 + tileSize);
         yPositionUntilNextSpawn += tileSize;
     }
 
-    public void HandleFishing()
+    public void HandleFishing() // handles the fishing portion of the game
     {
         depth = Mathf.FloorToInt(fishingWorldSpace.position.y);
         depthText.text = "meters " + depth.ToString();
@@ -71,20 +71,20 @@ public class GameManager : MonoBehaviour
         // }
     }
 
-    void Update()
+    void Update() // every frame
     {
-        if(state == GameStates.fishing)
+        if(state == GameStates.fishing) // checks if we are fishing
         {
             HandleFishing();
         }
 
     }
-    void FixedUpdate()
+    void FixedUpdate() // every fixed frame
     {
-        HandleBackgrounds();
+        HandleBackgrounds(); 
     }
 
-    void HandleBackgrounds()
+    void HandleBackgrounds() // moves paralax backgrounds
     {
         foreach(ParalaxBackground background in backGrounds)
         {
@@ -114,7 +114,7 @@ public class GameManager : MonoBehaviour
     //     }
     // }
 
-    void MassSpawnFish(float minimumHeight, float maximumHeight)
+    void MassSpawnFish(float minimumHeight, float maximumHeight) // spawns section of fish
     {
         Debug.Log("mass spawning");
         for(int i = 0 ; i < fishPerTile; i++)
@@ -123,7 +123,7 @@ public class GameManager : MonoBehaviour
             SpawnFish(minimumHeight,maximumHeight);
         }
     }
-    void SpawnFish(float minimumHeight, float maximumHeight)
+    void SpawnFish(float minimumHeight, float maximumHeight) // spawns a single fish
     {
         
         Vector2 randomPosition =  new Vector2(UnityEngine.Random.Range(-10,10), -UnityEngine.Random.Range(minimumHeight,maximumHeight));
@@ -152,7 +152,7 @@ public class GameManager : MonoBehaviour
     //     return fishInstance;
     // }
 
-    public void BaseToFishing()
+    public void BaseToFishing() // changes the level to fishing
     {
         fishingLevel.SetActive(true); // sets the fishing level game object as active
         homeBaseLevel.SetActive(false); // sets the homeBaseLevel game object as in-active. this means that the components of that object and their children are disabled
@@ -161,7 +161,7 @@ public class GameManager : MonoBehaviour
         state = GameStates.fishing;
     }
 
-    public void FishToBase()
+    public void FishToBase() // changes the level to base
     {
         fishingLevel.SetActive(false); // sets the fishing level game object as active
         homeBaseLevel.SetActive(true); // sets the homeBaseLevel game object as in-active. this means that the components of that object and their children are disabled
@@ -169,25 +169,25 @@ public class GameManager : MonoBehaviour
         fishingWorldSpace.position = Vector2.zero;
     }
 
-    public void AddFishToBucket(Fish fishToAdd)
+    public void AddFishToBucket(Fish fishToAdd) // adds the fish to the bucket list
     {
         StartCoroutine(ShakeBucket());
         caughtFish.Add(fishToAdd); // adds the fish game object to the list of caught fish. 
         UpdateBucketText();
     }
 
-    void UpdateBucketText()
+    void UpdateBucketText() // updates the bucket ui text
     {
         bucketText.text = caughtFish.Count.ToString() + "/10";
     }
 
-    public void MoveGameWorldWithArrow(float amountToMove)
+    public void MoveGameWorldWithArrow(float amountToMove) // moves the world with the player. basically the player doesnt actually move the world does
     {
         fishingWorldSpace.transform.position -= new Vector3(0,amountToMove);
 
     }
 
-    IEnumerator ShakeBucket()
+    IEnumerator ShakeBucket() // bucket shaking animation
     {
         bucketImage.transform.rotation = Quaternion.Euler(0,0,60 * (UnityEngine.Random.Range(-1,2) == 1 ? 1 : -1));
         while((bucketImage.transform.eulerAngles.z < -1 ||  bucketImage.transform.eulerAngles.z > 1) )
@@ -197,7 +197,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    GameObject SelectEnemyToSpawn(float position)
+    GameObject SelectEnemyToSpawn(float position) // uses depth and spawning weight to decide which enemy spawns
     {
         float randomWeight = UnityEngine.Random.Range(0,GetTotalWeightAtDepth(position));
         float weightSum = 0;
@@ -216,7 +216,7 @@ public class GameManager : MonoBehaviour
         return null;
     }
 
-    float GetTotalWeightAtDepth(float position)
+    float GetTotalWeightAtDepth(float position) // gets the total weight of the possible fish to spawn
     {
         float totalWeight = 0;
         foreach(GameObject fish in fishesToSpawn)
