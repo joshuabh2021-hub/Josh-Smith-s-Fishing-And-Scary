@@ -1,6 +1,8 @@
 
+using System;
 using System.Collections;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Fish : MonoBehaviour
@@ -22,6 +24,9 @@ public class Fish : MonoBehaviour
     private bool caught = false;
 
     float easingSpeed = 1;
+    
+    [SerializeField] public Vector2 spawnDepthRange;
+    [SerializeField] public float spawnWeight;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

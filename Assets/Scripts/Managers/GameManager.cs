@@ -125,9 +125,9 @@ public class GameManager : MonoBehaviour
     }
     void SpawnFish(float minimumHeight, float maximumHeight)
     {
-        Debug.Log("SPAWN");
+        
         Vector2 randomPosition =  new Vector2(UnityEngine.Random.Range(-10,10), -UnityEngine.Random.Range(minimumHeight,maximumHeight));
-         GameObject randomlySelectedFish = fishesToSpawn[UnityEngine.Random.Range(0,fishesToSpawn.Count())];
+         GameObject randomlySelectedFish = SelectEnemyToSpawn(-randomPosition.y);
          GameObject fishInstance = Instantiate(randomlySelectedFish,parent:fishingWorldSpace.transform);
          fishInstance.transform.localPosition = randomPosition;
     }
@@ -195,6 +195,40 @@ public class GameManager : MonoBehaviour
             bucketImage.transform.up = Vector3.Lerp(bucketImage.transform.up,Vector3.up, Time.deltaTime * 3);
             yield return null;
         }
+    }
+
+    GameObject SelectEnemyToSpawn(float position)
+    {
+        float randomWeight = UnityEngine.Random.Range(0,GetTotalWeightAtDepth(position));
+        float weightSum = 0;
+        foreach(GameObject fish in fishesToSpawn)
+        {
+            Fish fishScript = fish.GetComponent<Fish>();
+            if(fishScript.spawnDepthRange.x < position &&  fishScript.spawnDepthRange.y > position)
+            {
+                weightSum += fishScript.spawnWeight;
+                if(randomWeight <= weightSum)
+                {
+                    return fish;
+                }
+            }
+        }
+        return null;
+    }
+
+    float GetTotalWeightAtDepth(float position)
+    {
+        float totalWeight = 0;
+        foreach(GameObject fish in fishesToSpawn)
+        {
+            Fish fishScript = fish.GetComponent<Fish>();
+            if(fishScript.spawnDepthRange.x < position &&  fishScript.spawnDepthRange.y > position)
+            {
+                totalWeight += fishScript.spawnWeight;
+            }
+        }
+
+        return totalWeight;
     }
 
 

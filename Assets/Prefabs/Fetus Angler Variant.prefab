@@ -80,6 +80,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fetus Angler Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 8410906863628497036, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: spawnWeight
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 8410906863628497036, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: spawnDepthRange.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8410906863628497036, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: spawnDepthRange.y
+      value: 200
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
