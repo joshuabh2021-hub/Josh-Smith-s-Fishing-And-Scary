@@ -146,8 +146,8 @@ public class Fish : MonoBehaviour
 
     IEnumerator MoveToBucket() // fish moving to bucket animation
     {
-        float progress = 0;
-        float easingfloat = 0;
+        float progress = 0; // the animations progress (0-1)
+        float easingfloat = 0; // 
         Vector3 targetLocation = Camera.main.ScreenToWorldPoint(GameManager.instance.bucketImage.transform.position);
         Vector3 currentPosition = transform.position;
         Vector3 baseScale = transform.localScale;
