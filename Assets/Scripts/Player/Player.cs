@@ -2,9 +2,11 @@ using UnityEngine;
 
 public partial class Player : MonoBehaviour //partial class, allows code to be organised into different "scripts" although they are apart of the same system
 {
+    public static Player instance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        instance = this;
         InitializeMovement(); // calls the InitializeMovement function. this is found in the "PlayerMovement" script as it is apart of our Player Script
     }
 

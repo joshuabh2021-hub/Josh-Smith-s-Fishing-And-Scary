@@ -12,10 +12,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject fishingLevel;
     [SerializeField] private Rigidbody2D fishingWorldSpace;
     [SerializeField] private GameObject preppingLevel;
+    [SerializeField] private GameObject shopLevel;
     public static GameManager instance;
 
     float tileSize = 100;
-    int fishPerTile = 100;
+    int fishPerTile = 40;
 
     public float divingSpeedThisLevel; // the speed in which the background and the fish move during fishing
 
@@ -27,7 +28,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private ParalaxBackground[] backGrounds;
     [SerializeField] private float timeBetweenSpawns = 5;
-    float spawnTimer = 0;
+    //float spawnTimer = 0;
 
     float yPositionUntilNextSpawn = 0;
 
@@ -42,7 +43,8 @@ public class GameManager : MonoBehaviour
         mainMenu,
         lobby,
         fishing,
-        prepping
+        prepping,
+        shopping
     }
 
     private GameStates state = GameStates.lobby; // current game state
@@ -50,8 +52,7 @@ public class GameManager : MonoBehaviour
     void Start() // on game start
     {
         instance = this;
-        MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1.25f)).y,0 + tileSize);
-        yPositionUntilNextSpawn += tileSize;
+        
     }
 
     public void HandleFishing() // handles the fishing portion of the game
@@ -81,7 +82,11 @@ public class GameManager : MonoBehaviour
     }
     void FixedUpdate() // every fixed frame
     {
-        HandleBackgrounds(); 
+        if(state == GameStates.fishing)
+        {
+            HandleBackgrounds(); 
+        }
+        
     }
 
     void HandleBackgrounds() // moves paralax backgrounds
@@ -116,10 +121,8 @@ public class GameManager : MonoBehaviour
 
     void MassSpawnFish(float minimumHeight, float maximumHeight) // spawns section of fish
     {
-        Debug.Log("mass spawning");
         for(int i = 0 ; i < fishPerTile; i++)
         {
-            Debug.Log("mass spawning");
             SpawnFish(minimumHeight,maximumHeight);
         }
     }
@@ -152,6 +155,7 @@ public class GameManager : MonoBehaviour
     //     return fishInstance;
     // }
 
+    // level change functions
     public void BaseToFishing() // changes the level to fishing
     {
         fishingLevel.SetActive(true); // sets the fishing level game object as active
@@ -159,14 +163,27 @@ public class GameManager : MonoBehaviour
         depth = 0;
         divingSpeedThisLevel = 1; // sets the diving speed level for this level
         state = GameStates.fishing;
+        fishingWorldSpace.position = Vector2.zero;
+        yPositionUntilNextSpawn = 0;
+        MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1.25f)).y,0 + tileSize);
+        yPositionUntilNextSpawn += tileSize;
+        
     }
 
+    public void BaseToShop()
+    {
+        shopLevel.SetActive(true); // sets the homeBase level game object as active
+        homeBaseLevel.SetActive(false); // sets the shopLevel game object as in-active. this means that the components of that object and their children are disabled
+        state = GameStates.shopping;
+    }
+
+    
     public void FishToBase() // changes the level to base
     {
         fishingLevel.SetActive(false); // sets the fishing level game object as active
         homeBaseLevel.SetActive(true); // sets the homeBaseLevel game object as in-active. this means that the components of that object and their children are disabled
         state = GameStates.lobby;
-        fishingWorldSpace.position = Vector2.zero;
+
     }
 
     public void AddFishToBucket(Fish fishToAdd) // adds the fish to the bucket list
@@ -190,7 +207,7 @@ public class GameManager : MonoBehaviour
     IEnumerator ShakeBucket() // bucket shaking animation
     {
         bucketImage.transform.rotation = Quaternion.Euler(0,0,60 * (UnityEngine.Random.Range(-1,2) == 1 ? 1 : -1));
-        while((bucketImage.transform.eulerAngles.z < -1 ||  bucketImage.transform.eulerAngles.z > 1) )
+        while(bucketImage.transform.eulerAngles.z < -1 ||  bucketImage.transform.eulerAngles.z > 1 )
         {
             bucketImage.transform.up = Vector3.Lerp(bucketImage.transform.up,Vector3.up, Time.deltaTime * 3);
             yield return null;

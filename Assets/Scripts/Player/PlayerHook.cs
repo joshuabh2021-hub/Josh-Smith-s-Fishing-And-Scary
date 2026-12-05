@@ -4,14 +4,12 @@ public class PlayerHook : MonoBehaviour
 {
 
     private Rigidbody2D rb;
-    [SerializeField] private float movementSpeed;
-    [SerializeField] private float rotataionSpeed;
+    //[SerializeField] private float movementSpeed;
+    //[SerializeField] private float rotataionSpeed;
 
     private Camera fishingCamera;
 
     private float timeLeft;
-
-    [SerializeField] float maxFishingTime = 5;
 
     float xBound = 10;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -78,19 +76,19 @@ public class PlayerHook : MonoBehaviour
         // line 71
     }//line 72
 
-    void MoveThroughRotation() // needs more testing, this feels clunky as of right now
-    {
-        Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector2 directionToMouse = (mousePosition - (Vector2) transform.position).normalized;
-        transform.up = Vector2.MoveTowards(transform.up,-directionToMouse,Time.deltaTime * rotataionSpeed);
-        rb.linearVelocity = -transform.up * movementSpeed;
-    }
+   // void MoveThroughRotation() // needs more testing, this feels clunky as of right now
+   // {
+      //  Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+      //  Vector2 directionToMouse = (mousePosition - (Vector2) transform.position).normalized;
+      //  transform.up = Vector2.MoveTowards(transform.up,-directionToMouse,Time.deltaTime * rotataionSpeed);
+       // rb.linearVelocity = -transform.up * movementSpeed;
+   // }
     private void MoveWithMouse()
     {
         
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
-        rb.linearVelocity = transform.up * movementSpeed;
+        rb.linearVelocity = transform.up * Player.instance.GetStat("Fishing Movement Speed").statFloat;
         if(fishingCamera.WorldToViewportPoint(transform.position).x > 0.99f && rb.linearVelocity .x > 0 || fishingCamera.WorldToViewportPoint(transform.position).x < 0.01f && rb.linearVelocity .x < 0)
         {
             rb.linearVelocity  = new Vector2(0,rb.linearVelocity .y);
@@ -112,11 +110,11 @@ public class PlayerHook : MonoBehaviour
         }
         if(Vector2.Dot(transform.right, (mousePosition - (Vector2) transform.position).normalized) > 0.1f)
         {
-            transform.up = Vector2.MoveTowards(transform.up,transform.right, Time.deltaTime * rotataionSpeed);
+            transform.up = Vector2.MoveTowards(transform.up,transform.right, Time.deltaTime * Player.instance.GetStat("Fishing Rotation Speed").statFloat);
         }
         if(Vector2.Dot(transform.right, (mousePosition - (Vector2) transform.position).normalized) < -0.1f)
         {
-            transform.up = Vector2.MoveTowards(transform.up,-transform.right, Time.deltaTime * rotataionSpeed);
+            transform.up = Vector2.MoveTowards(transform.up,-transform.right, Time.deltaTime * Player.instance.GetStat("Fishing Rotation Speed").statFloat);
         }
     }
 
@@ -133,7 +131,7 @@ public class PlayerHook : MonoBehaviour
     void OnEnable()
     {
         
-        timeLeft = maxFishingTime;
+        timeLeft = Player.instance.GetStat("Maximum Fishing Time").statFloat;
         transform.position = Vector2.zero;
        
     }
