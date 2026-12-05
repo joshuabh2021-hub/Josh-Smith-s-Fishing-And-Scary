@@ -172,9 +172,16 @@ public class GameManager : MonoBehaviour
 
     public void BaseToShop()
     {
-        shopLevel.SetActive(true); // sets the homeBase level game object as active
-        homeBaseLevel.SetActive(false); // sets the shopLevel game object as in-active. this means that the components of that object and their children are disabled
+        shopLevel.SetActive(true); // sets the shopLevel level game object as active
+        homeBaseLevel.SetActive(false); // sets the homeBaseLevel game object as in-active. this means that the components of that object and their children are disabled
         state = GameStates.shopping;
+    }
+
+    public void ShopToBase()
+    {
+        homeBaseLevel.SetActive(true); // sets the homeBase level game object as active
+        shopLevel.SetActive(false); // sets the shopLevel game object as in-active. this means that the components of that object and their children are disabled
+        state = GameStates.lobby;
     }
 
     
