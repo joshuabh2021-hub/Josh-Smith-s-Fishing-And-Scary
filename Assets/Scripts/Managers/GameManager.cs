@@ -124,9 +124,9 @@ public class GameManager : MonoBehaviour
             //     background.transform.position = new Vector3(0,renderer.size.y * 2);
             // }
 
-            if(background.transform.position.y > 2 || background.transform.position.y < -2)
+            if(background.transform.position.y > background.transform.localScale.y || background.transform.position.y < -background.transform.localScale.y)
             {
-                background.transform.position = new Vector3(0,0);
+                background.transform.position = new Vector3(background.transform.position.x,0);
             }
             
         }

@@ -176,6 +176,11 @@ public class Fish : MonoBehaviour
         CatchFish();
 
     }
+
+    void OnEnable()
+    {
+        transform.localScale *= UnityEngine.Random.Range(0.5f,1.5f);
+    }
     //TODO 
     //ADD DIFFERENT FISH BEHAVIOURS (SOME ARE FAST AND SPERATIC)
 }

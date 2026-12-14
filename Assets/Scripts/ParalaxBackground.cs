@@ -11,11 +11,14 @@ public class ParalaxBackground : MonoBehaviour
 
     SpriteRenderer renderer;
 
+    Color startingColor;
+
     //public int depthIndex = 0;
 
     void Start()
     {
         renderer = GetComponent<SpriteRenderer>();
+        startingColor = renderer.color;
     }
 
     void Update()
@@ -26,7 +29,7 @@ public class ParalaxBackground : MonoBehaviour
         }
         else
         {
-            renderer.color = Color.Lerp(renderer.color,Color.white, Time.deltaTime * 2);
+            renderer.color = Color.Lerp(renderer.color,startingColor, Time.deltaTime * 2);
         }
     }
 
