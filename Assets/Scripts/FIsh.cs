@@ -27,6 +27,8 @@ public class Fish : MonoBehaviour
     
     [SerializeField] public Vector2 spawnDepthRange;
     [SerializeField] public float spawnWeight;
+
+    public int bounty;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -80,11 +82,17 @@ public class Fish : MonoBehaviour
 
     void PickDestination()//picks a new destination for the fish to move to
     {
+
         Vector2 previousUp = transform.up;
-        transform.Rotate(0,0,UnityEngine.Random.Range(-45,45));
-        destination = new GameObject();
-        destination.transform.position = transform.position + transform.up * UnityEngine.Random.Range(0,5);
-        destination.transform.parent = transform.parent;
+
+        do
+        {
+            transform.Rotate(0,0,UnityEngine.Random.Range(-45,45));
+            destination = new GameObject();
+            destination.transform.position = transform.position + transform.up * UnityEngine.Random.Range(0,5);
+            destination.transform.parent = transform.parent;
+            
+        } while(destination.transform.position.x > GameManager.instance.fishingXBounds || destination.transform.position.x < -GameManager.instance.fishingXBounds);
         transform.up = previousUp;
     }
 

@@ -12,6 +12,8 @@ public class PlayerHook : MonoBehaviour
     private float timeLeft;
 
     float xBound = 10;
+
+    [SerializeField] private GameObject hookTimerObject;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,6 +27,7 @@ public class PlayerHook : MonoBehaviour
         //moveThroughRotation();
         MoveWithMouse();
         HandleFishingTimer();
+        hookTimerObject.transform.localPosition = new Vector2(0, 1000 * (timeLeft / Player.instance.GetStat("Maximum Fishing Time").statFloat));
         
     }
     
@@ -37,15 +40,15 @@ public class PlayerHook : MonoBehaviour
     {
         
         //This function uses viewport coordinates. (1,1) = top right. (0,0) = bottum left
-        if(fishingCamera.WorldToViewportPoint(transform.position).x > 0.7f && fishingCamera.transform.position.x < xBound) // check if the hook is past the specified right boundary of the camera and if the camera is not past its maximum xbound
-        {
-            Debug.Log("Moving Right");
-            PullCameraToHook(0.7f,isVertical:false); // calls the pullCamera to hook function using the specified bound and specifies that it is not involving vertical bounds
-        }
-        if(fishingCamera.WorldToViewportPoint(transform.position).x < 0.3f && fishingCamera.transform.position.x > -xBound)// checks if the hook is past the specified left boundary of the camera and if the camera is not past its negative x bound
-        {
-            PullCameraToHook(0.3f,isVertical:false); // calls the pullCameraToHook function using the specified bound and specifies that it is not involving vertical bounds
-        }
+       // if(fishingCamera.WorldToViewportPoint(transform.position).x > 0.7f && fishingCamera.transform.position.x < xBound) // check if the hook is past the specified right boundary of the camera and if the camera is not past its maximum xbound
+       // {
+      //      Debug.Log("Moving Right");
+       //     PullCameraToHook(0.7f,isVertical:false); // calls the pullCamera to hook function using the specified bound and specifies that it is not involving vertical bounds
+       // }
+        //if(fishingCamera.WorldToViewportPoint(transform.position).x < 0.3f && fishingCamera.transform.position.x > -xBound)// checks if the hook is past the specified left boundary of the camera and if the camera is not past its negative x bound
+      //  {
+            //PullCameraToHook(0.3f,isVertical:false); // calls the pullCameraToHook function using the specified bound and specifies that it is not involving vertical bounds
+       // }
         if(fishingCamera.WorldToViewportPoint(transform.position).y < 0.3f ) // checks if the hook is below the specified bottum boundary of the camera
         {
             PullCameraToHook(0.3f, isVertical:true); // calls the PullCameraToHook function, using the specified bound and specifies that it involes the Vertical bound
@@ -66,6 +69,7 @@ public class PlayerHook : MonoBehaviour
             transform.position = new Vector2(transform.position.x,fishingCamera.ViewportToWorldPoint(new Vector2(0,boundaryCoordinates)).y); // moves hook to edge of bounds
             amountToMove -= transform.position.y; // subtracts the previous hook position by the current position to get the amount moved
             GameManager.instance.MoveGameWorldWithArrow(amountToMove); // calls the MoveGameWorldWithArrow function in the game manager while passing the amounttomove
+            GameManager.instance.MoveBackgrounds(new Vector2(0,amountToMove));
         }
         else // if we are not moving the camera vertically
         {

@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Unity.Mathematics;
+using System;
 
 public class GameManager : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Rigidbody2D fishingWorldSpace;
     [SerializeField] private GameObject preppingLevel;
     [SerializeField] private GameObject shopLevel;
+    [SerializeField] private GameObject sellingLevel;
     public static GameManager instance;
 
     float tileSize = 100;
@@ -20,10 +22,10 @@ public class GameManager : MonoBehaviour
 
     public float divingSpeedThisLevel; // the speed in which the background and the fish move during fishing
 
-    private List<Fish> caughtFish = new List<Fish>();
+    private List<Fish> fishInBucket = new List<Fish>();
 
 
-    private int depth = 0; 
+    public int depth = 0; 
     [SerializeField] private GameObject[] fishesToSpawn;
 
     [SerializeField] private ParalaxBackground[] backGrounds;
@@ -38,16 +40,26 @@ public class GameManager : MonoBehaviour
     public Image bucketImage;
     [SerializeField] private TextMeshProUGUI bucketText;
 
+    [SerializeField] private float[] depthAreas;
+
+    private int priceOfBucketWhenSold = 0;
+
+    public float fishingXBounds;
+
+    public static event Action<int> OnBucketUpdate;
+
     private enum GameStates // the states in which the game can be in
     {
         mainMenu,
         lobby,
         fishing,
         prepping,
-        shopping
+        shopping,
+        selling
     }
 
     private GameStates state = GameStates.lobby; // current game state
+    public static event Action OnMoneyUpdate;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() // on game start
     {
@@ -82,19 +94,52 @@ public class GameManager : MonoBehaviour
     }
     void FixedUpdate() // every fixed frame
     {
-        if(state == GameStates.fishing)
+        if(state != GameStates.fishing)
         {
-            HandleBackgrounds(); 
+            //HandleBackgrounds(); 
         }
         
     }
+    public void MoveBackgrounds(Vector3 amountMoved)
+    {
+      //  int currentDepthIndex = 0;
+        //for(int i = 0; i < depthAreas.Count(); i++)
+       // {
+              //  if(depthAreas[i] < depth && depthAreas[i] > depthAreas[currentDepthIndex])
+                // {
+                //    currentDepthIndex = i;
+               // }
+        //}
+        foreach(ParalaxBackground background in backGrounds)
+        {
+            background.transform.position -= amountMoved * background.movementMagnitude;
+            //background.depthIndex = currentDepthIndex;
+            // SpriteRenderer renderer = background.GetComponent<SpriteRenderer>();
+            // if(background.transform.position.y > renderer.size.y * 2)
+            // {
+            //     background.transform.position = new Vector3(0,-renderer.size.y * 2);
+            // }
+            // if(background.transform.position.y < -renderer.size.y * 2)
+            // {
+            //     background.transform.position = new Vector3(0,renderer.size.y * 2);
+            // }
 
+            if(background.transform.position.y > 2 || background.transform.position.y < -2)
+            {
+                background.transform.position = new Vector3(0,0);
+            }
+            
+        }
+    }
     void HandleBackgrounds() // moves paralax backgrounds
     {
+        
         foreach(ParalaxBackground background in backGrounds)
         {
             Vector2 position = new Vector2(-Camera.main.transform.position.x, fishingWorldSpace.transform.position.y);
             background.transform.position = position / background.movementMagnitude;
+
+            
         }
     }
 
@@ -129,7 +174,7 @@ public class GameManager : MonoBehaviour
     void SpawnFish(float minimumHeight, float maximumHeight) // spawns a single fish
     {
         
-        Vector2 randomPosition =  new Vector2(UnityEngine.Random.Range(-10,10), -UnityEngine.Random.Range(minimumHeight,maximumHeight));
+        Vector2 randomPosition =  new Vector2(UnityEngine.Random.Range(-fishingXBounds,fishingXBounds), -UnityEngine.Random.Range(minimumHeight,maximumHeight));
          GameObject randomlySelectedFish = SelectEnemyToSpawn(-randomPosition.y);
          GameObject fishInstance = Instantiate(randomlySelectedFish,parent:fishingWorldSpace.transform);
          fishInstance.transform.localPosition = randomPosition;
@@ -165,7 +210,7 @@ public class GameManager : MonoBehaviour
         state = GameStates.fishing;
         fishingWorldSpace.position = Vector2.zero;
         yPositionUntilNextSpawn = 0;
-        MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1.25f)).y,0 + tileSize);
+        MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1.05f)).y,0 + tileSize);
         yPositionUntilNextSpawn += tileSize;
         
     }
@@ -191,18 +236,38 @@ public class GameManager : MonoBehaviour
         homeBaseLevel.SetActive(true); // sets the homeBaseLevel game object as in-active. this means that the components of that object and their children are disabled
         state = GameStates.lobby;
 
+    
+    }
+
+    public void BaseToSelling()
+    {
+        sellingLevel.SetActive(true); 
+        homeBaseLevel.SetActive(false); 
+        state = GameStates.selling;
+    }
+
+    public void SellingToBase()
+    {
+        sellingLevel.SetActive(false); 
+        homeBaseLevel.SetActive(true); 
+        state = GameStates.lobby;
     }
 
     public void AddFishToBucket(Fish fishToAdd) // adds the fish to the bucket list
     {
         StartCoroutine(ShakeBucket());
-        caughtFish.Add(fishToAdd); // adds the fish game object to the list of caught fish. 
-        UpdateBucketText();
+        fishInBucket.Add(fishToAdd); // adds the fish game object to the list of caught fish. 
+        priceOfBucketWhenSold += fishToAdd.bounty;
+        UpdateBucketUI();
+        if(fishInBucket.Count >= Player.instance.GetStat("Bucket Capacity").statFloat)
+        {
+            FishToBase();
+        }
     }
 
-    void UpdateBucketText() // updates the bucket ui text
+    void UpdateBucketUI() // updates the bucket ui text
     {
-        bucketText.text = caughtFish.Count.ToString() + "/10";
+        OnBucketUpdate?.Invoke(fishInBucket.Count);
     }
 
     public void MoveGameWorldWithArrow(float amountToMove) // moves the world with the player. basically the player doesnt actually move the world does
@@ -253,6 +318,25 @@ public class GameManager : MonoBehaviour
         }
 
         return totalWeight;
+    }
+
+    public void SellFish()
+    {
+        for(int i = 0; i < fishInBucket.Count; i++)
+        {
+            Destroy(fishInBucket[i]);
+        }
+        fishInBucket.Clear();
+        Player.instance.money += priceOfBucketWhenSold;
+        priceOfBucketWhenSold = 0;
+        UpdateBucketUI();
+        UpdateMoney();
+        
+    }
+
+    public void UpdateMoney()
+    {
+        OnMoneyUpdate.Invoke();
     }
 
 

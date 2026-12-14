@@ -191,6 +191,7 @@ MonoBehaviour:
   damageCooldown: 0.25
   spawnDepthRange: {x: 0, y: 0}
   spawnWeight: 100
+  bounty: 5
 --- !u!50 &25346066918914987
 Rigidbody2D:
   serializedVersion: 5

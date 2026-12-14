@@ -13,6 +13,8 @@ public partial class Player: MonoBehaviour
         public float statFloat;
 
         public int price;
+
+        public Color color;
     }
 
 

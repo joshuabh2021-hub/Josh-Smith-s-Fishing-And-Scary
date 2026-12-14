@@ -12,7 +12,7 @@ public partial class Player : MonoBehaviour
     void HandleMovement() // handles movement related update code
     {
         Vector2 inputVector = Vector2.right * Input.GetAxisRaw("Horizontal"); // gets the players horizontal input (d = 1, a = -1)
-        inputVector += Vector2.up * Input.GetAxisRaw("Vertical"); // gets the players vertical input (w = 1,s = -1)
+        //inputVector += Vector2.up * Input.GetAxisRaw("Vertical"); // gets the players vertical input (w = 1,s = -1)
         if(inputVector.x != 0 && inputVector.y != 0)
         {
             inputVector /= 1.5f; //dampens diagonal movement so that it is not faster than movement in any one direction
