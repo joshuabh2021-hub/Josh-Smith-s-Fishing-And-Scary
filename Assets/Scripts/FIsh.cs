@@ -29,7 +29,11 @@ public class Fish : MonoBehaviour
     [SerializeField] public float spawnWeight;
 
     public int bounty;
+
+    [SerializeField] private AudioClip hitSoundEffect;
+    private AudioSource audioSource;
     
+    [SerializeField] private AudioClip deathSoundEffect;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -37,6 +41,7 @@ public class Fish : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         PickDestination();
         transform.right = (destination.transform.position - transform.position ).normalized;
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -125,7 +130,14 @@ public class Fish : MonoBehaviour
                 caught = true;
                 rb.simulated = false;
                 transform.parent = transform.parent.parent;
+                audioSource.pitch = UnityEngine.Random.Range(1f,1.5f);
+                audioSource.PlayOneShot(hitSoundEffect);
                 StartCoroutine(MoveToBucket());
+            }
+            else
+            {
+                audioSource.pitch = UnityEngine.Random.Range(0.5f,0.6f);
+                audioSource.PlayOneShot(hitSoundEffect);
             }
         }
     }

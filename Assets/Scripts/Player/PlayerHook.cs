@@ -150,7 +150,7 @@ public class PlayerHook : MonoBehaviour
         timeLeft -= Time.deltaTime;
         if(timeLeft < 0)
         {
-            GameManager.instance.FishToBase();
+            GameManager.instance.ChangeLevel("lobby");
         }
     }
 

@@ -48,7 +48,9 @@ public class GameManager : MonoBehaviour
 
     public static event Action<int> OnBucketUpdate;
 
-    private enum GameStates // the states in which the game can be in
+    
+
+    public enum GameStates // the states in which the game can be in
     {
         mainMenu,
         lobby,
@@ -60,6 +62,10 @@ public class GameManager : MonoBehaviour
 
     private GameStates state = GameStates.lobby; // current game state
     public static event Action OnMoneyUpdate;
+
+    [SerializeField] private AudioClip divingAudioClip;
+    [SerializeField] private AudioClip beastAudio;
+    [SerializeField] private AudioSource gameAudioSource;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() // on game start
     {
@@ -201,57 +207,39 @@ public class GameManager : MonoBehaviour
     // }
 
     // level change functions
-    public void BaseToFishing() // changes the level to fishing
+
+
+ 
+    
+    public void ChangeLevel(string stateToSwitchToString)
     {
-        fishingLevel.SetActive(true); // sets the fishing level game object as active
-        homeBaseLevel.SetActive(false); // sets the homeBaseLevel game object as in-active. this means that the components of that object and their children are disabled
-        depth = 0;
-        divingSpeedThisLevel = 1; // sets the diving speed level for this level
-        state = GameStates.fishing;
-        fishingWorldSpace.position = Vector2.zero;
-        yPositionUntilNextSpawn = 0;
-        MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1.05f)).y,0 + tileSize);
-        yPositionUntilNextSpawn += tileSize;
+        GameStates stateToSwitchTo = Enum.Parse<GameStates>(stateToSwitchToString );
+        fishingLevel.SetActive(stateToSwitchTo == GameStates.fishing);
+        //preppingLevel.SetActive(false);
+        shopLevel.SetActive(stateToSwitchTo == GameStates.shopping);
+        homeBaseLevel.SetActive(stateToSwitchTo == GameStates.lobby);
+        sellingLevel.SetActive(stateToSwitchTo == GameStates.selling);
+        state = stateToSwitchTo;
+        if(stateToSwitchTo == GameStates.fishing)
+        {
+            gameAudioSource.PlayOneShot(divingAudioClip);
+             depth = 0;
+             divingSpeedThisLevel = 1; // sets the diving speed level for this level
+            fishingWorldSpace.position = Vector2.zero;
+             yPositionUntilNextSpawn = 0;
+               MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1.05f)).y,0 + tileSize);
+             yPositionUntilNextSpawn += tileSize;
+        }
+        
+        if(stateToSwitchTo == GameStates.selling)
+        {
+            gameAudioSource.clip =beastAudio;
+            gameAudioSource.PlayDelayed(0.15f);
+        }
+
         
     }
 
-    public void BaseToShop()
-    {
-        shopLevel.SetActive(true); // sets the shopLevel level game object as active
-        homeBaseLevel.SetActive(false); // sets the homeBaseLevel game object as in-active. this means that the components of that object and their children are disabled
-        state = GameStates.shopping;
-    }
-
-    public void ShopToBase()
-    {
-        homeBaseLevel.SetActive(true); // sets the homeBase level game object as active
-        shopLevel.SetActive(false); // sets the shopLevel game object as in-active. this means that the components of that object and their children are disabled
-        state = GameStates.lobby;
-    }
-
-    
-    public void FishToBase() // changes the level to base
-    {
-        fishingLevel.SetActive(false); // sets the fishing level game object as active
-        homeBaseLevel.SetActive(true); // sets the homeBaseLevel game object as in-active. this means that the components of that object and their children are disabled
-        state = GameStates.lobby;
-
-    
-    }
-
-    public void BaseToSelling()
-    {
-        sellingLevel.SetActive(true); 
-        homeBaseLevel.SetActive(false); 
-        state = GameStates.selling;
-    }
-
-    public void SellingToBase()
-    {
-        sellingLevel.SetActive(false); 
-        homeBaseLevel.SetActive(true); 
-        state = GameStates.lobby;
-    }
 
     public void AddFishToBucket(Fish fishToAdd) // adds the fish to the bucket list
     {
@@ -261,7 +249,7 @@ public class GameManager : MonoBehaviour
         UpdateBucketUI();
         if(fishInBucket.Count >= Player.instance.GetStat("Bucket Capacity").statFloat)
         {
-            FishToBase();
+            ChangeLevel("lobby");
         }
     }
 
