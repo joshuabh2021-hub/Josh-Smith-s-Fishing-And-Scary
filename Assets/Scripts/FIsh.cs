@@ -37,7 +37,7 @@ public class Fish : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        spriteRendererChild = transform.GetChild(0).GetComponent<SpriteRenderer>();
+        spriteRendererChild = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
         PickDestination();
         transform.right = (destination.transform.position - transform.position ).normalized;

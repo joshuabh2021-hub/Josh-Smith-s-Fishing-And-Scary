@@ -231,7 +231,7 @@ public class GameManager : MonoBehaviour
              divingSpeedThisLevel = 1; // sets the diving speed level for this level
             fishingWorldSpace.position = Vector2.zero;
              yPositionUntilNextSpawn = 0;
-               MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,1.05f)).y,0 + tileSize);
+            MassSpawnFish(Camera.main.ViewportToWorldPoint(new Vector2(0,0)).y,0 + tileSize);
              yPositionUntilNextSpawn += tileSize;
         }
         

@@ -76,6 +76,70 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1949627546955888741, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Size.x
+      value: 1.5333333
+      objectReference: {fileID: 0}
+    - target: {fileID: 1949627546955888741, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Size.y
+      value: 1.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 1949627546955888741, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 5763607275047548114, guid: f2e1030224c2a194ba20146484296b66, type: 3}
+    - target: {fileID: 1949627546955888741, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Size.x
+      value: 1.2636194
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Size.y
+      value: 0.5372298
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.13180971
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.068143964
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_SpriteTilingProperty.border.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_SpriteTilingProperty.border.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_SpriteTilingProperty.border.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_SpriteTilingProperty.border.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 1.5333333
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 1.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 1.5333333
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358948859212069220, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.04
+      objectReference: {fileID: 0}
     - target: {fileID: 3376730212759747421, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
       propertyPath: m_Name
       value: Fetus Angler Variant
@@ -97,7 +161,8 @@ PrefabInstance:
       value: 200
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3134226814898224029, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3376730212759747421, guid: 264042dc6a9a41847a1e5f1b42958b12, type: 3}
@@ -143,15 +208,15 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.4103562, y: 0.3634007}
+  m_Offset: {x: 0.4103562, y: 0.3079854}
   m_SpriteTilingProperty:
-    border: {x: 0.049999997, y: 0.049999997, z: 0.049999997, w: 0.049999997}
+    border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.16, y: 0.16}
-    newSize: {x: 0.16, y: 0.16}
+    oldSize: {x: 1.5333333, y: 1.04}
+    newSize: {x: 1.5333333, y: 1.04}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.6785621, y: 0.5928141}
+  m_Size: {x: 0.6785621, y: 0.48198348}
   m_EdgeRadius: 0
