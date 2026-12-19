@@ -177,10 +177,10 @@ public class Fish : MonoBehaviour
         {
             targetLocation = Camera.main.ScreenToWorldPoint(GameManager.instance.bucketImage.transform.position);
             
-            transform.position = currentPosition + (targetLocation - currentPosition) * easingfloat * timeScale ;
+            transform.position = currentPosition + (targetLocation - currentPosition) * easingfloat ;
             transform.localScale = baseScale - (baseScale * easingfloat * timeScale);
             transform.Rotate(0,0,rotationSpeed * easingfloat);
-            progress += Time.deltaTime;
+            progress += Time.deltaTime * timeScale;
             easingfloat = EaseInCircle(progress);
             yield return null;
         }

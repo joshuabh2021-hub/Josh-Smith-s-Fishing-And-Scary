@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerHook : MonoBehaviour
 {
@@ -13,7 +14,9 @@ public class PlayerHook : MonoBehaviour
 
     float xBound = 10;
 
-    [SerializeField] private GameObject hookTimerObject;
+    [SerializeField] private Slider hookTimerSlider;
+    [SerializeField] private Image chainFilledImage;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,8 +30,9 @@ public class PlayerHook : MonoBehaviour
         //moveThroughRotation();
         MoveWithMouse();
         HandleFishingTimer();
-        hookTimerObject.transform.localPosition = new Vector2(0, 1000 * (timeLeft / Player.instance.GetStat("Maximum Fishing Time").statFloat));
-        
+        float progressRemaining = timeLeft / Player.instance.GetStat("Rope Length").statFloat;
+        hookTimerSlider.value = progressRemaining;
+        chainFilledImage.fillAmount = progressRemaining;
     }
     
     void LateUpdate()
@@ -49,9 +53,9 @@ public class PlayerHook : MonoBehaviour
       //  {
             //PullCameraToHook(0.3f,isVertical:false); // calls the pullCameraToHook function using the specified bound and specifies that it is not involving vertical bounds
        // }
-        if(fishingCamera.WorldToViewportPoint(transform.position).y < 0.3f ) // checks if the hook is below the specified bottum boundary of the camera
+        if(fishingCamera.WorldToViewportPoint(transform.position).y < 0.5f ) // checks if the hook is below the specified bottum boundary of the camera
         {
-            PullCameraToHook(0.3f, isVertical:true); // calls the PullCameraToHook function, using the specified bound and specifies that it involes the Vertical bound
+            PullCameraToHook(0.5f, isVertical:true); // calls the PullCameraToHook function, using the specified bound and specifies that it involes the Vertical bound
         }
         if(fishingCamera.WorldToViewportPoint(transform.position).y > 0.7f ) // checks if the hook is above the specified top boundary of the camera
         {
@@ -93,15 +97,15 @@ public class PlayerHook : MonoBehaviour
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
         rb.linearVelocity = transform.up * Player.instance.GetStat("Fishing Movement Speed").statFloat;
-        if(fishingCamera.WorldToViewportPoint(transform.position).x > 0.99f && rb.linearVelocity .x > 0 || fishingCamera.WorldToViewportPoint(transform.position).x < 0.01f && rb.linearVelocity .x < 0)
-        {
-            rb.linearVelocity  = new Vector2(0,rb.linearVelocity .y);
-        }
-        if(fishingCamera.WorldToViewportPoint(transform.position).y > 0.99f && rb.linearVelocity .y > 0 || fishingCamera.WorldToViewportPoint(transform.position).y < 0.01f && rb.linearVelocity .y < 0)
-        {
-            rb.linearVelocity  = new Vector2(rb.linearVelocity .x,0);
-        }
-        float distanceToMouse = Vector2.Distance(mousePosition,transform.position);
+        //if(fishingCamera.WorldToViewportPoint(transform.position).x > 0.99f && rb.linearVelocity .x > 0 || fishingCamera.WorldToViewportPoint(transform.position).x < 0.01f && rb.linearVelocity .x < 0)
+        //{
+       //     rb.linearVelocity  = new Vector2(0,rb.linearVelocity .y);
+       // }
+       // if(fishingCamera.WorldToViewportPoint(transform.position).y > 0.99f && rb.linearVelocity .y > 0 || fishingCamera.WorldToViewportPoint(transform.position).y < 0.01f && rb.linearVelocity .y < 0)
+       // {
+       //     rb.linearVelocity  = new Vector2(rb.linearVelocity .x,0);
+       // }
+        //float distanceToMouse = Vector2.Distance(mousePosition,transform.position);
         //if(distanceToMouse > 1)
        // {
             //transform.up = -directionToMouse;
@@ -135,7 +139,7 @@ public class PlayerHook : MonoBehaviour
     void OnEnable()
     {
         
-        timeLeft = Player.instance.GetStat("Maximum Fishing Time").statFloat;
+        timeLeft = Player.instance.GetStat("Rope Length").statFloat;
         transform.position = Vector2.zero;
        
     }
@@ -156,7 +160,8 @@ public class PlayerHook : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        transform.Rotate(0,0,180);
+        transform.Rotate(0,0,Random.Range(150,210));
+        
     }
 }
 //end of code

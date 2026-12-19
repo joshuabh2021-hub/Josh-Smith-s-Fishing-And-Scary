@@ -65,7 +65,11 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private AudioClip divingAudioClip;
     [SerializeField] private AudioClip beastAudio;
-    [SerializeField] private AudioSource gameAudioSource;
+    [SerializeField] private AudioClip sellingAudio;
+
+    public AudioClip buyingAudio;
+    public AudioSource gameAudioSource;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() // on game start
     {
@@ -76,7 +80,7 @@ public class GameManager : MonoBehaviour
     public void HandleFishing() // handles the fishing portion of the game
     {
         depth = Mathf.FloorToInt(fishingWorldSpace.position.y);
-        depthText.text = "meters " + depth.ToString();
+        depthText.text = depth.ToString() + "m";
         if(fishingWorldSpace.position.y > yPositionUntilNextSpawn)
         {
             MassSpawnFish(yPositionUntilNextSpawn,yPositionUntilNextSpawn + tileSize);
@@ -310,6 +314,10 @@ public class GameManager : MonoBehaviour
 
     public void SellFish()
     {
+        if(fishInBucket.Count == 0)
+        {
+            return;
+        }
         for(int i = 0; i < fishInBucket.Count; i++)
         {
             Destroy(fishInBucket[i]);
@@ -317,6 +325,8 @@ public class GameManager : MonoBehaviour
         fishInBucket.Clear();
         Player.instance.money += priceOfBucketWhenSold;
         priceOfBucketWhenSold = 0;
+        gameAudioSource.pitch = UnityEngine.Random.Range(0.75f,1.25f);
+        gameAudioSource.PlayOneShot(sellingAudio);
         UpdateBucketUI();
         UpdateMoney();
         

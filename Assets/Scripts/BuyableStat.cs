@@ -20,6 +20,8 @@ public class BuyableStat : MonoBehaviour
              currentIndex++;
              itemImage.transform.localScale = new Vector2(0.75f,0.75f);
              RefreshDescription();
+             GameManager.instance.gameAudioSource.clip = GameManager.instance.buyingAudio;
+             GameManager.instance.gameAudioSource.Play();
         }
        
     }
